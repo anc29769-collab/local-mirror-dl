@@ -1,0 +1,68 @@
+{
+  "name": "local-mirror-dl",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "mdl": "bin/mdl.mjs",
+    "mirror-auto": "bin/mirror-auto.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "镜像下载",
+      "en": "Mirror download"
+    },
+    "icon": "downloads",
+    "wants": [
+      "clipboard"
+    ],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "boost",
+          "label": {
+            "zh": "镜像加速",
+            "en": "Boost"
+          },
+          "icon": "downloads"
+        }
+      ],
+      "composer.tools": [
+        {
+          "id": "openmirrors",
+          "label": {
+            "zh": "镜像下载",
+            "en": "Mirrors"
+          },
+          "icon": "downloads",
+          "panel": "mirrors"
+        }
+      ],
+      "panels": [
+        {
+          "id": "mirrors",
+          "title": {
+            "zh": "下载镜像",
+            "en": "Download mirrors"
+          },
+          "icon": "downloads",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ]
+    }
+  },
+  "description": "下载太慢时自动换镜像（GitHub 代理 / jsDelivr / npm / Maven），支持断点续传；装好自动把 apt/pip 切到最快国内源，卸载自动还原。"
+}
