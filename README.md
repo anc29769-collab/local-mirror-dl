@@ -1,12 +1,22 @@
 # 镜像下载 local-mirror-dl
 
-给 dsh-go 手机 App 用的本地插件：**下载太慢时自动换镜像**，同时把 apt / pip 也切到最快的国内源。
+给 [dsh-go](https://github.com/) 手机 App 用的本地插件：**下载太慢时自动换镜像**，同时把 apt / pip 也切到最快的国内源。
 
-## 它解决什么
+在手机 Ubuntu 里直连 GitHub 常常只有几十 KB/s，下个 70MB 的工具要等半小时。这个插件并发测一遍所有线路，挑最快的那条下载；中途掉速会自己换一条续上。实测同一个 71MB 文件，从几十 KB/s 提到 4~14 MB/s。
 
-在这个环境里直连 GitHub 常常只有几十 KB/s，下个 70MB 的工具要等半小时。这个插件会并发测一遍所有线路，挑最快的那条下载；中途掉速了还会自己换一条续上。
+## 安装
 
-实测同一个 71MB 文件：直连几十 KB/s，自动切到镜像后峰值 7~14 MB/s。
+```sh
+dsh plugin --profile web add github:anc29769-collab/local-mirror-dl
+```
+
+装完在 App 的「引擎」页重启引擎生效。卸载：
+
+```sh
+dsh plugin --profile web remove local-mirror-dl
+```
+
+卸载会自动把 apt / pip 还原成装机时的原始源。
 
 ## 在 App 里怎么用
 
