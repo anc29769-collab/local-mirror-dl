@@ -8,6 +8,7 @@
 //   mirror-auto --status   看当前用的源
 //   mirror-auto --restore  还原成装机时的原始源
 import { ensureConfigured, measure, restoreIfOurs, snapshot, fmtSpeed } from '../lib/lifecycle.js'
+import { npmRegistryExact } from '../lib/source.js'
 
 const args = process.argv.slice(2)
 const dry = args.includes('--dry') || args.includes('--dry-run')
@@ -25,7 +26,9 @@ if (statusMode) {
   const s = snapshot()
   console.log('apt :', s.apt.join(' , ') || '(无)')
   console.log('pip :', s.pip)
-  console.log('npm :', s.npm)
+  let npm = s.npm
+  try { npm = npmRegistryExact() } catch {}
+  console.log('npm :', npm)
   console.log('由  :', s.owner || '(未由本插件配置)')
   console.log('备份:', s.hasBackup ? '有' : '无')
   process.exit(0)
@@ -60,4 +63,5 @@ if (r.action === 'failed') {
 const s = snapshot()
 console.log('apt :', s.apt.join(' , ') || '(未改)')
 console.log('pip :', s.pip)
+console.log('npm :', s.npm)
 console.log('\n完成。还原：mirror-auto --restore')

@@ -1,6 +1,6 @@
 {
   "name": "local-mirror-dl",
-  "version": "0.2.1",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "main": "lib/index.js",
@@ -64,7 +64,7 @@
       ]
     }
   },
-  "description": "下载太慢时自动换镜像（GitHub 代理 / jsDelivr / npm / Maven），支持断点续传；装好自动把 apt/pip 切到最快国内源，卸载自动还原。",
+  "description": "下载太慢时自动换镜像（GitHub 代理池可在线更新 / jsDelivr / npm / Maven / HuggingFace），大文件分段并发、断点续传、下载队列、sha256 校验；装好自动把 apt/pip/npm 切到国内源，卸载自动还原。",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/anc29769-collab/local-mirror-dl.git"
@@ -82,6 +82,9 @@
     "mirror-accelerate",
     "github-proxy",
     "resume",
+    "queue",
+    "sha256",
+    "parallel",
     "apt",
     "pip"
   ],

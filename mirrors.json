@@ -1,0 +1,14 @@
+{
+  "updated": "2026-12-10",
+  "note": "GitHub 代理前缀清单。插件启动后会每天拉一次，新线路先实测能通才收；也可以直接改这个文件。",
+  "proxies": [
+    { "id": "ghfast.top", "prefix": "https://ghfast.top/" },
+    { "id": "gh-proxy.com", "prefix": "https://gh-proxy.com/" },
+    { "id": "ghproxy.net", "prefix": "https://ghproxy.net/" },
+    { "id": "ghproxy.cfd", "prefix": "https://ghproxy.cfd/" },
+    { "id": "gh.llkk.cc", "prefix": "https://gh.llkk.cc/" },
+    { "id": "moeyy", "prefix": "https://github.moeyy.xyz/" },
+    { "id": "gitmirror", "prefix": "https://hub.gitmirror.com/" },
+    { "id": "51zhy", "prefix": "https://gh.51zhy.xyz/" }
+  ]
+}
